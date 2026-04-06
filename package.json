@@ -1,0 +1,13 @@
+{
+  "name": "lunara-sports",
+  "version": "1.0.0",
+  "description": "Lunara Sports - Fullstack Dev Runner",
+  "scripts": {
+    "dev": "concurrently --kill-others-on-fail --names \"BACKEND,FRONTEND\" --prefix-colors \"cyan,magenta\" \"npm run backend\" \"npm run frontend\"",
+    "backend": "cd backend && php artisan serve --port=8000",
+    "frontend": "cd frontend && npm run dev"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.3"
+  }
+}
