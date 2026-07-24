@@ -13,6 +13,12 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // CORS — izinkan request dari frontend Vercel
+        $middleware->validateCsrfTokens(except: ['api/*']);
+        $middleware->api(prepend: [
+            \Illuminate\Http\Middleware\HandleCors::class,
+        ]);
+
         $middleware->alias([
             'check.admin'      => \App\Http\Middleware\CheckAdmin::class,
             'check.superadmin' => \App\Http\Middleware\CheckSuperAdmin::class,
